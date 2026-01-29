@@ -1,0 +1,8 @@
+#!/bin/bash
+
+for file in packages/input/*; do
+  echo "running $(basename "$file")"
+  python main.py < "$file" > out
+  diff out "packages/output/$(basename "$file")"
+done
+
